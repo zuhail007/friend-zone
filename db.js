@@ -2,7 +2,15 @@ const fs = require('fs');
 const path = require('path');
 const bcrypt = require('bcryptjs');
 
-const dbPath = path.join(__dirname, 'social-data.json');
+const dataRoot = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : __dirname;
+
+if (!fs.existsSync(dataRoot)) {
+  fs.mkdirSync(dataRoot, { recursive: true });
+}
+
+const dbPath = path.join(dataRoot, 'social-data.json');
 
 const seed = {
   users: [],
