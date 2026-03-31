@@ -1,0 +1,49 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin@friendcircle.local",
+      "password_hash": "$2a$10$p71o2bBIPVs82zyTJWAHEOYvq5YzJe1JoPMdBl32/nP7DHlbSIWK.",
+      "role": "admin",
+      "created_at": "2026-03-31T18:02:02.008Z",
+      "email": "admin@friendcircle.local",
+      "display_name": "admin",
+      "email_verified": true
+    },
+    {
+      "id": 2,
+      "username": "zero0bane@gmail.com",
+      "email": "zero0bane@gmail.com",
+      "display_name": "Suhail",
+      "password_hash": "$2a$12$OfylnZSPiqtTCX7/kpTgcu9KXlhG8DmA1ULD37fkXJlNs/y/GMiHu",
+      "role": "user",
+      "email_verified": true,
+      "created_at": "2026-03-31T18:25:42.460Z"
+    }
+  ],
+  "friends": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "display_name": "Suhail",
+      "profile_image": null,
+      "goofy_image": null,
+      "hobbies": "Draw , Read , Write",
+      "favorite_film": "Grave of Fireflies",
+      "favorite_food": "Mandhi",
+      "favorite_music": "Cinamon Girl",
+      "birthday": "28 Jan",
+      "bio": "just a soul that likes to wander",
+      "created_by": 2,
+      "created_at": "2026-03-31T18:25:42.460Z"
+    }
+  ],
+  "privateMessages": [],
+  "groupMessages": [],
+  "counters": {
+    "users": 3,
+    "friends": 2,
+    "privateMessages": 1,
+    "groupMessages": 1
+  }
+}

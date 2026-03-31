@@ -1,0 +1,9 @@
+    </main>
+    <script src="/ui.js"></script>
+    <% if (typeof extraScripts !== 'undefined' && Array.isArray(extraScripts)) { %>
+      <% extraScripts.forEach((scriptSrc) => { %>
+      <script src="<%= scriptSrc %>"></script>
+      <% }) %>
+    <% } %>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<%- include('partials/header', { title, user: null }) %>
+
+<section class="hero-card reveal">
+  <p class="eyebrow">EMAIL VERIFICATION</p>
+  <h1>Verify Your Email</h1>
+  <p>Enter the 6-digit code sent to <strong><%= email %></strong>.</p>
+</section>
+
+<section class="panel reveal delay-1">
+  <% if (info) { %>
+  <div class="notice-banner"><%= info %></div>
+  <% } %>
+
+  <% if (error) { %>
+  <div class="error-banner"><%= error %></div>
+  <% } %>
+
+  <form action="/verify-email" method="post" class="stack-form">
+    <input type="hidden" name="email" value="<%= email %>" />
+    <label>
+      Verification Code
+      <input type="text" name="code" maxlength="6" pattern="[0-9]{6}" required />
+    </label>
+    <button class="btn primary" type="submit">Verify and Activate</button>
+  </form>
+
+  <div class="switch-link">
+    <a href="/register">Start registration again</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

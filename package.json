@@ -1,0 +1,21 @@
+{
+  "name": "friend-circle-social",
+  "version": "1.0.0",
+  "description": "Private social media style platform for a friend group",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "ejs": "^3.1.10",
+    "express-rate-limit": "^7.4.1",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^8.0.4",
+    "socket.io": "^4.8.1"
+  }
+}

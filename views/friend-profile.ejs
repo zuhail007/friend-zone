@@ -1,0 +1,68 @@
+<%- include('partials/header', { title, user }) %>
+
+<section class="profile-card reveal">
+  <div class="profile-head">
+    <div class="avatar-wrap lg">
+      <% if (friend.profile_image) { %>
+      <img src="/uploads/<%= friend.profile_image %>" alt="<%= friend.display_name %>" class="avatar" />
+      <% } else { %>
+      <div class="avatar placeholder"><%= friend.display_name.slice(0, 1).toUpperCase() %></div>
+      <% } %>
+    </div>
+    <div>
+      <p class="eyebrow">FRIEND PROFILE</p>
+      <h1><%= friend.display_name %></h1>
+      <p><%= friend.bio || 'Professional goofball and elite friend.' %></p>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <div class="panel-item">
+      <strong>Hobbies</strong>
+      <span><%= friend.hobbies || 'Not added' %></span>
+    </div>
+    <div class="panel-item">
+      <strong>Favorite Film</strong>
+      <span><%= friend.favorite_film || 'Not added' %></span>
+    </div>
+    <div class="panel-item">
+      <strong>Favorite Food</strong>
+      <span><%= friend.favorite_food || 'Not added' %></span>
+    </div>
+    <div class="panel-item">
+      <strong>Favorite Music</strong>
+      <span><%= friend.favorite_music || 'Not added' %></span>
+    </div>
+    <div class="panel-item">
+      <strong>Birthday</strong>
+      <span><%= friend.birthday || 'Not added' %></span>
+    </div>
+  </div>
+
+  <div class="profile-actions">
+    <% if (canQuickMessage) { %>
+    <a class="btn primary" href="/messages?user=<%= friend.user_id %>">Message <%= friend.display_name %></a>
+    <% } else { %>
+    <a class="btn primary" href="/messages">Open Messages</a>
+    <% } %>
+    <a class="btn ghost" href="/home">Back to Home</a>
+  </div>
+</section>
+
+<section class="panel reveal delay-1">
+  <h3>Upload Goofy Picture</h3>
+  <p class="muted">Any logged-in user can upload a goofy photo for this profile.</p>
+  <form action="/friend/<%= friend.id %>/goofy-upload" method="post" enctype="multipart/form-data" class="inline-form">
+    <input type="file" name="goofy_image" accept="image/*" required />
+    <button class="btn primary" type="submit">Upload Goofy Pic</button>
+  </form>
+</section>
+
+<% if (friend.goofy_image) { %>
+<section class="panel reveal delay-2">
+  <p class="eyebrow">GOOFY MODE</p>
+  <img src="/uploads/<%= friend.goofy_image %>" alt="Goofy pic" class="goofy-pic" />
+</section>
+<% } %>
+
+<%- include('partials/footer') %>

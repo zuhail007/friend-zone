@@ -1,0 +1,64 @@
+<%- include('partials/header', { title, user: null }) %>
+
+<section class="hero-card reveal">
+  <p class="eyebrow">JOIN FRIEND CIRCLE</p>
+  <h1>Register Your Account</h1>
+  <p>Use your email as your username, set your password, and fill your profile details in one step.</p>
+</section>
+
+<section class="panel reveal delay-1">
+  <% if (error) { %>
+  <div class="error-banner"><%= error %></div>
+  <% } %>
+
+  <form action="/register" method="post" class="stack-form two-col">
+    <label>
+      Email
+      <input type="email" name="email" value="<%= values.email %>" required />
+    </label>
+    <label>
+      Display Name
+      <input type="text" name="display_name" value="<%= values.display_name %>" required />
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" required />
+    </label>
+    <label>
+      Birthday
+      <input type="text" name="birthday" value="<%= values.birthday %>" placeholder="e.g. 22 Aug" />
+    </label>
+    <label>
+      Hobbies
+      <input type="text" name="hobbies" value="<%= values.hobbies %>" />
+    </label>
+    <label>
+      Favorite Film
+      <input type="text" name="favorite_film" value="<%= values.favorite_film %>" />
+    </label>
+    <label>
+      Favorite Food
+      <input type="text" name="favorite_food" value="<%= values.favorite_food %>" />
+    </label>
+    <label>
+      Favorite Music
+      <input type="text" name="favorite_music" value="<%= values.favorite_music %>" />
+    </label>
+    <label class="wide">
+      Bio
+      <textarea name="bio" rows="3"><%= values.bio %></textarea>
+    </label>
+
+    <p class="muted wide password-hint">
+      Password policy: minimum 10 chars, upper + lower + number + symbol.
+    </p>
+
+    <button class="btn primary wide" type="submit">Register and Verify Email</button>
+  </form>
+
+  <div class="switch-link">
+    <a href="/login">Already have an account? Login</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

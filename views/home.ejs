@@ -1,0 +1,28 @@
+<%- include('partials/header', { title, user }) %>
+
+<section class="hero-card reveal">
+  <p class="eyebrow">FRIEND GROUP HQ</p>
+  <h1>Home</h1>
+  <p>Tap any friend card to open their profile, details, goofy uploads, and quick messaging.</p>
+</section>
+
+<section class="friend-grid">
+  <% if (!friends.length) { %>
+  <article class="panel reveal">No friends added yet. Ask admin to add profiles.</article>
+  <% } %>
+
+  <% friends.forEach((friend, index) => { %>
+  <a class="friend-card reveal" style="animation-delay: <%= 80 * index %>ms" href="/friend/<%= friend.id %>">
+    <div class="avatar-wrap">
+      <% if (friend.profile_image) { %>
+      <img src="/uploads/<%= friend.profile_image %>" alt="<%= friend.display_name %> avatar" class="avatar" />
+      <% } else { %>
+      <div class="avatar placeholder"><%= friend.display_name.slice(0, 1).toUpperCase() %></div>
+      <% } %>
+    </div>
+    <h3><%= friend.display_name %></h3>
+  </a>
+  <% }) %>
+</section>
+
+<%- include('partials/footer') %>

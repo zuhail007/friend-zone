@@ -1,0 +1,149 @@
+<%- include('partials/header', { title, user }) %>
+
+<section class="hero-card reveal">
+  <p class="eyebrow">ADMIN CONTROL CENTER</p>
+  <h1>Manage Everything</h1>
+  <p>Create logins, upload friend details and photos, review all private and group messages.</p>
+</section>
+
+<% if (error) { %>
+<div class="error-banner reveal"><%= error %></div>
+<% } %>
+
+<section class="admin-grid">
+  <article class="panel reveal delay-1">
+    <h2>Create User Credentials</h2>
+    <form action="/admin/users/create" method="post" class="stack-form">
+      <label>
+        Email
+        <input type="email" name="email" required />
+      </label>
+      <label>
+        Display Name
+        <input type="text" name="display_name" required />
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" required />
+      </label>
+      <input type="text" name="hobbies" placeholder="Hobbies" />
+      <input type="text" name="favorite_film" placeholder="Favorite film" />
+      <input type="text" name="favorite_food" placeholder="Favorite food" />
+      <input type="text" name="favorite_music" placeholder="Favorite music" />
+      <input type="text" name="birthday" placeholder="Birthday" />
+      <textarea name="bio" rows="2" placeholder="Bio"></textarea>
+      <label>
+        Role
+        <select name="role">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+      </label>
+      <button class="btn primary" type="submit">Create User</button>
+    </form>
+
+    <h3>Existing Users</h3>
+    <div class="list-block">
+      <% users.forEach((member) => { %>
+      <div class="line-item">
+        <span><strong><%= member.email %></strong> (<%= member.role %>)</span>
+        <% if (member.id !== user.id) { %>
+        <form action="/admin/users/delete/<%= member.id %>" method="post">
+          <button class="btn danger" type="submit">Delete</button>
+        </form>
+        <% } %>
+      </div>
+      <% }) %>
+    </div>
+  </article>
+
+  <article class="panel reveal delay-2">
+    <h2>Add Friend Card</h2>
+    <form action="/admin/friends/create" method="post" enctype="multipart/form-data" class="stack-form">
+      <input type="text" name="display_name" placeholder="Friend name" required />
+      <input type="number" name="user_id" placeholder="Linked user id (optional)" min="1" />
+      <textarea name="bio" rows="2" placeholder="Short bio"></textarea>
+      <input type="text" name="hobbies" placeholder="Hobbies" />
+      <input type="text" name="favorite_film" placeholder="Favorite film" />
+      <input type="text" name="favorite_food" placeholder="Favorite food" />
+      <input type="text" name="favorite_music" placeholder="Favorite music" />
+      <input type="text" name="birthday" placeholder="Birthday" />
+      <label>
+        Profile image
+        <input type="file" name="profile_image" accept="image/*" />
+      </label>
+      <label>
+        Goofy image
+        <input type="file" name="goofy_image" accept="image/*" />
+      </label>
+      <button class="btn primary" type="submit">Add Friend</button>
+    </form>
+  </article>
+</section>
+
+<section class="panel reveal delay-3">
+  <h2>Edit or Delete Friends</h2>
+  <div class="friend-editor-grid">
+    <% friends.forEach((friend) => { %>
+    <form action="/admin/friends/update/<%= friend.id %>" method="post" enctype="multipart/form-data" class="friend-editor-card">
+      <input type="text" name="display_name" value="<%= friend.display_name %>" required />
+      <input type="number" name="user_id" value="<%= friend.user_id || '' %>" min="1" placeholder="Linked user id" />
+      <textarea name="bio" rows="2"><%= friend.bio || '' %></textarea>
+      <input type="text" name="hobbies" value="<%= friend.hobbies || '' %>" placeholder="Hobbies" />
+      <input type="text" name="favorite_film" value="<%= friend.favorite_film || '' %>" placeholder="Favorite film" />
+      <input type="text" name="favorite_food" value="<%= friend.favorite_food || '' %>" placeholder="Favorite food" />
+      <input type="text" name="favorite_music" value="<%= friend.favorite_music || '' %>" placeholder="Favorite music" />
+      <input type="text" name="birthday" value="<%= friend.birthday || '' %>" placeholder="Birthday" />
+      <label>Profile image: <input type="file" name="profile_image" accept="image/*" /></label>
+      <label>Goofy image: <input type="file" name="goofy_image" accept="image/*" /></label>
+      <button class="btn primary" type="submit">Save Friend</button>
+    </form>
+    <form action="/admin/friends/delete/<%= friend.id %>" method="post" class="delete-inline">
+      <button class="btn danger" type="submit">Delete <%= friend.display_name %></button>
+    </form>
+    <% }) %>
+  </div>
+</section>
+
+<section class="admin-grid">
+  <article class="panel">
+    <h2>Private Chat Sessions</h2>
+    <div class="list-block tall">
+      <% if (!privateSessions.length) { %>
+      <div class="line-item"><span>No private sessions yet.</span></div>
+      <% } %>
+      <% privateSessions.forEach((session) => { %>
+      <div class="line-item">
+        <span>
+          <strong><%= session.user_a_name %></strong> and <strong><%= session.user_b_name %></strong><br />
+          <small><%= session.user_a_email %> | <%= session.user_b_email %></small><br />
+          <small>Messages: <%= session.message_count %> | Last: <%= session.last_message %></small>
+        </span>
+      </div>
+      <% }) %>
+    </div>
+  </article>
+
+  <article class="panel">
+    <h2>All Private Messages</h2>
+    <div class="list-block tall">
+      <% privateMessages.forEach((msg) => { %>
+      <div class="line-item">
+        <span><strong><%= msg.sender_name %></strong> to <strong><%= msg.receiver_name %></strong>: <%= msg.content %></span>
+      </div>
+      <% }) %>
+    </div>
+  </article>
+  <article class="panel">
+    <h2>All Group Messages</h2>
+    <div class="list-block tall">
+      <% groupMessages.forEach((msg) => { %>
+      <div class="line-item">
+        <span><strong><%= msg.sender_name %></strong>: <%= msg.content %></span>
+      </div>
+      <% }) %>
+    </div>
+  </article>
+</section>
+
+<%- include('partials/footer') %>

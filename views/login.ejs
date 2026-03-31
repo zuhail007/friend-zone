@@ -1,0 +1,51 @@
+<%- include('partials/header', { title, user: null }) %>
+
+<section class="hero-card reveal">
+  <p class="eyebrow"><%= isAdminLogin ? 'ADMIN ACCESS' : 'PRIVATE COMMUNITY' %></p>
+  <h1><%= isAdminLogin ? 'Admin Login' : 'Welcome to Your Friend Universe' %></h1>
+  <p>
+    <% if (isAdminLogin) { %>
+    Sign in as admin to manage users, friends, photos, and all conversations.
+    <% } else { %>
+    Sign in to hang out with your crew, check profiles, and message privately or in group.
+    <% } %>
+  </p>
+</section>
+
+<section class="panel reveal delay-1">
+  <% if (notice) { %>
+  <div class="notice-banner"><%= notice %></div>
+  <% } %>
+
+  <% if (error) { %>
+  <div class="error-banner"><%= error %></div>
+  <% } %>
+
+  <form action="<%= isAdminLogin ? '/admin/login' : '/login' %>" method="post" class="stack-form">
+    <label>
+      Email
+      <input type="email" name="email" required />
+    </label>
+
+    <label>
+      Password
+      <input type="password" name="password" required />
+    </label>
+
+    <button class="btn primary" type="submit">
+      <%= isAdminLogin ? 'Enter Admin Panel' : 'Login to Friend Circle' %>
+    </button>
+  </form>
+
+  <div class="switch-link">
+    <% if (isAdminLogin) { %>
+    <a href="/login">Back to user login</a>
+    <% } else { %>
+    <a href="/register">Create account</a>
+    <span class="muted"> | </span>
+    <a href="/admin/login">Admin login</a>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

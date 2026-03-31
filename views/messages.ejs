@@ -1,0 +1,132 @@
+<%- include('partials/header', { title, user }) %>
+
+<section class="dm-shell reveal">
+  <aside class="dm-sidebar">
+    <div class="dm-sidebar-top">
+      <p class="eyebrow">MESSAGES</p>
+      <h2>Inbox</h2>
+    </div>
+
+    <a href="/messages?mode=group" class="user-pill session-pill pinned <%= activeMode === 'group' ? 'active' : '' %>">
+      <span>
+        <strong>Group Chat</strong>
+        <small>Everyone in your friend circle</small>
+      </span>
+      <small class="session-meta">Live</small>
+    </a>
+
+    <form action="/messages" method="get" class="inline-form compact">
+      <input type="hidden" name="mode" value="private" />
+      <select name="user" required>
+        <option value="">Start new chat...</option>
+        <% users.forEach((chatUser) => { %>
+        <option value="<%= chatUser.id %>"><%= chatUser.display_name || chatUser.email %> - <%= chatUser.email %></option>
+        <% }) %>
+      </select>
+      <button class="btn ghost" type="submit">Open</button>
+    </form>
+
+    <div class="session-list dm-session-list">
+      <% if (!privateSessions.length) { %>
+      <p class="muted">No private sessions yet. Start a new chat above.</p>
+      <% } %>
+
+      <% privateSessions.forEach((session) => { %>
+      <a
+        class="user-pill session-pill <%= activeMode === 'private' && activeChatUserId === session.other_user_id ? 'active' : '' %>"
+        data-user-id="<%= session.other_user_id %>"
+        href="/messages?mode=private&user=<%= session.other_user_id %>"
+      >
+        <span>
+          <strong>
+            <span class="online-dot <%= onlineUserIds.includes(session.other_user_id) ? 'online' : '' %>"></span>
+            <%= session.other_user_name %>
+          </strong>
+          <small><%= session.other_user_email %></small>
+          <small class="preview"><%= session.last_message %></small>
+        </span>
+        <small class="session-meta">
+          <%= session.last_message_at ? session.last_message_at.slice(0, 16).replace('T', ' ') : '' %>
+          <% if (session.unread_count > 0) { %>
+          <span class="badge"><%= session.unread_count %></span>
+          <% } %>
+        </small>
+      </a>
+      <% }) %>
+    </div>
+  </aside>
+
+  <section class="dm-main">
+    <% if (activeMode === 'group') { %>
+    <header class="dm-header">
+      <div>
+        <h3>Group Chat</h3>
+        <p class="muted">Everyone in your friend circle</p>
+      </div>
+    </header>
+    <div class="message-list dm-list group" id="group-message-list">
+      <% if (!groupMessages.length) { %>
+      <p class="muted" id="group-empty">No group messages yet.</p>
+      <% } %>
+      <% groupMessages.forEach((msg) => { %>
+      <article class="message-item <%= msg.sender_id === user.id ? 'mine' : '' %>">
+        <header>
+          <strong><%= msg.sender_name %></strong>
+          <time><%= msg.created_at %></time>
+        </header>
+        <p><%= msg.content %></p>
+      </article>
+      <% }) %>
+    </div>
+    <form action="/messages/group" method="post" class="inline-form dm-composer" id="group-form">
+      <textarea name="content" rows="2" placeholder="Message group..." required id="group-message-input"></textarea>
+      <button class="btn primary" type="submit">Send</button>
+    </form>
+    <% } else { %>
+    <header class="dm-header">
+      <div>
+        <h3><%= activeChatUserId ? (privateSessions.find((s) => s.other_user_id === activeChatUserId)?.other_user_name || 'Private Chat') : 'Private Chat' %></h3>
+        <p class="muted"><%= activeChatUserId ? 'Direct message session' : 'Pick a session from the left' %></p>
+      </div>
+    </header>
+
+    <div class="message-list dm-list" id="private-message-list">
+      <% if (!privateMessages.length) { %>
+      <p class="muted" id="private-empty">No private messages in this chat yet.</p>
+      <% } %>
+      <% privateMessages.forEach((msg) => { %>
+      <article
+        class="message-item <%= msg.sender_id === user.id ? 'mine' : '' %>"
+        data-sender-id="<%= msg.sender_id %>"
+        data-seen-at="<%= msg.seen_at || '' %>"
+      >
+        <header>
+          <strong><%= msg.sender_name %></strong>
+          <time><%= msg.created_at %></time>
+        </header>
+        <p><%= msg.content %></p>
+      </article>
+      <% }) %>
+    </div>
+    <p class="muted seen-indicator" id="private-seen-indicator"><%= lastOutgoingSeenAt ? 'Seen' : '' %></p>
+
+    <% if (activeChatUserId) { %>
+    <form action="/messages/private" method="post" class="stack-form dm-composer" id="private-form">
+      <input type="hidden" name="receiver_id" value="<%= activeChatUserId %>" />
+      <textarea name="content" rows="2" placeholder="Message..." required id="private-message-input"></textarea>
+      <button class="btn primary" type="submit">Send</button>
+    </form>
+    <% } %>
+    <% } %>
+  </section>
+</section>
+
+<div
+  id="chat-bootstrap"
+  data-user-id="<%= user.id %>"
+  data-active-mode="<%= activeMode %>"
+  data-active-chat-user-id="<%= activeChatUserId || '' %>"
+  data-online-user-ids="<%= onlineUserIds.join(',') %>"
+></div>
+
+<%- include('partials/footer', { extraScripts: ['/socket.io/socket.io.js', '/chat.js'] }) %>
